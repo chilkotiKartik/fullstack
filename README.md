@@ -1,107 +1,55 @@
-# ⚙️ FullStack Starter Project – by Kartik Chilkoti
+<div align="center">
 
-A complete and scalable full-stack web application boilerplate built using **React.js**, **Node.js**, **Express**, and **MongoDB**. Perfect for rapid prototyping, hackathon projects, SaaS MVPs, or building production-ready apps with user authentication, routing, dashboard, and API structure in place.
+# ⚙️ Fusion Starter — Full-Stack TypeScript Monorepo (`fullstack`)
 
----
+**Production-ready React + Vite + Tailwind + Express + Zod + Netlify Functions full-stack starter.**
 
-## ✨ Key Features
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
+[![Express](https://img.shields.io/badge/Express-4.18-000000?style=flat-square&logo=express&logoColor=white)](https://expressjs.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vitest](https://img.shields.io/badge/Tested_with-Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev/)
+[![License](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)](LICENSE)
 
-- 🔐 **JWT-based Authentication** (Login / Signup)
-- 🧑‍💼 **Role-based User Access** (Admin/User separation)
-- 🌐 **RESTful API Structure** (Easy to extend)
-- 🧾 **MongoDB Integration** with Mongoose
-- ⚙️ **Reusable React Components** & Protected Routes
-- 📦 **Optimized Project Folder Structure**
-- 📊 **Dashboard-ready UI Layout**
-- 🌗 **Dark Mode Ready** (optional toggle)
-- 🚀 **Ready for Deployment** (Vercel, Render, Railway)
+</div>
 
 ---
 
-## 📁 Folder Structure
+## 📌 Overview
+
+**Fusion Starter** pairs a React + Radix UI + Tailwind CSS single-page client (`client/`) with an Express API server (`server/`), shared end-to-end TypeScript contracts (`shared/api.ts`), Vitest test runner, and serverless Netlify Functions deployment (`netlify/`).
+
+## ✨ Key Highlights
+
+- **Shared Type Contracts (`shared/api.ts`):** End-to-end typed request/response schemas validated with `zod`.
+- **Unified Dev Server (`vite.config.ts` & `vite.config.server.ts`):** Separate client SPA and Node server builds.
+- **Serverless Ready (`netlify/functions`, `netlify.toml`):** Deploy directly to Netlify or containerize via `.dockerignore`.
+- **Tested & Typed:** Built-in `vitest --run` and `tsc` typechecking scripts.
+
+## 🚀 Getting Started
 
 ```bash
-fullstack/
-│
-├── client/           # React Frontend
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── App.js
-│   │   └── ...
-│   └── package.json
-│
-├── server/           # Node.js Backend
-│   ├── controllers/
-│   ├── models/
-│   ├── routes/
-│   ├── middleware/
-│   └── index.js
-│
-├── README.md
-└── .env (ignored)
-⚙️ Tech Stack
-Frontend:
-
-React.js
-
-Tailwind CSS / Bootstrap (depending on your setup)
-
-Axios
-
-React Router
-
-Backend:
-
-Node.js
-
-Express.js
-
-MongoDB + Mongoose
-
-JWT Authentication
-
-bcrypt for password hashing
-
-
-🧪 Installation Guide
-1️⃣ Clone the Repository  bash Copy  Edit
-git clone https://github.com/chilkotiKartik/fullstack.git
-cd fullstack
-
-Create a .env file in the server directory:
-env
-Copy
-Edit
-PORT=5000
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
-bash
-Copy
-Edit
-npm run dev
-
-
-3️⃣ Frontend Setup
-bash
-Copy
-Edit
-cd ../client
 npm install
-npm start
-🧪 Demo Credentials (Optional)
+npm run dev         # Start Vite dev server
+```
 
-Student Login:
-Email: student@test.com
-Password: student123
+### Scripts
 
-Admin Login:
-Email: admin@test.com
-Password: admin123
+| Command | Action |
+|---|---|
+| `npm run dev` | Run local development server |
+| `npm run build` | Build both client SPA (`dist/spa`) and server (`dist/server`) |
+| `npm start` | Run compiled production server (`node dist/server/node-build.mjs`) |
+| `npm test` | Run Vitest test suite (`vitest --run`) |
+| `npm run typecheck` | Run TypeScript typechecking (`tsc`) |
 
+## 📂 Project Structure
 
-
-© 2025 Kartik Chilkoti. All rights reserved.
-For commercial usage, please attribute the author or contact for licensing terms.
-
-🧠 “Build fast. Build clean. Build what matters.” – Kartik Chilkoti
+```text
+.
+├── client/         # React SPA (components, hooks, lib, pages, App.tsx)
+├── server/         # Express server, routes, and Node build entry
+├── shared/         # Shared TypeScript API types (api.ts)
+├── netlify/        # Netlify serverless functions
+└── vite.config.ts  # Vite client & server configurations
+```
